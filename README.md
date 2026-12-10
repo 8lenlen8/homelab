@@ -7,7 +7,7 @@ Matériel : Cisco 2911, Cisco 2960X, Lenovo M720q, baie 19” 6U
 Matériel monté seulement, début dès fin janvier 2027
 
 - Même si il est possible de m'exercer sur des machines virtuels, j'ai décidé d'acquérir du matériel physique pour avoir une première expérience de montage et entretient réel.
-- Du matériel = plus de motivation et l'envie de créer un vrai projet réseau;
+- J'ai eu l'envie de créer un vrai projet réseau quand j'ai vu que je pouvais m'exercer sur du matériel professionnel;
   - Avec plusieurs VLAN (administration, utilisateurs, serveurs, invités pour plus de réalisme)
   - Ce qui va me permettre d'apprendre réellement en pratiquant :
   - Mes objectifs finaux : commutation, routage, systèmes, services, sécurité, analyse réseau, supervision et automatisation
