@@ -1,23 +1,21 @@
-Current configuration : 4577 bytes
+Current configuration : 1463 bytes
 !
-! Last configuration change at 15:47:32 UTC Mon Dec 14 2026
-! NVRAM config last updated at 15:47:47 UTC Mon Dec 14 2026
+! Last configuration change at 17:58:26 UTC Tue Dec 15 2026
 !
-version 15.2
-no service pad
+version 15.4
 service timestamps debug datetime msec
 service timestamps log datetime msec
 service password-encryption
 !
-hostname SW1
+hostname R1
 !
 boot-start-marker
 boot-end-marker
 !
-enable secret hidden
+!
+enable secret (hidden)
 !
 no aaa new-model
-switch 1 provision ws-c2960x-24ps-l
 !
 !
 !
@@ -31,132 +29,68 @@ switch 1 provision ws-c2960x-24ps-l
 !
 !
 !
-spanning-tree mode rapid-pvst
-spanning-tree extend system-id
+!
+
+
 !
 !
 !
 !
-vlan internal allocation policy ascending
+ip cef
+no ipv6 cef
+multilink bundle-name authenticated
+!
+!
+!
+cts logging verbose
+!
+!
+license udi pid CISCO2911/K9 sn (hidden)
+!
+!
+!
+redundancy
 !
 !
 !
 !
 !
 !
-!
-!
-!
-!
-!
-interface FastEthernet0
+interface Embedded-Service-Engine0/0
  no ip address
+ shutdown
 !
-interface GigabitEthernet1/0/1
- switchport access vlan 10
- switchport mode access
-!
-interface GigabitEthernet1/0/2
- switchport access vlan 10
- switchport mode access
-!
-interface GigabitEthernet1/0/3
- switchport access vlan 10
- switchport mode access
-!
-interface GigabitEthernet1/0/4
- switchport access vlan 10
- switchport mode access
-!
-interface GigabitEthernet1/0/5
- switchport access vlan 10
- switchport mode access
-!
-interface GigabitEthernet1/0/6
- switchport access vlan 10
- switchport mode access
-!
-interface GigabitEthernet1/0/7
- switchport access vlan 10
- switchport mode access
-!
-interface GigabitEthernet1/0/8
- switchport access vlan 10
- switchport mode access
-!
-interface GigabitEthernet1/0/9
- switchport access vlan 20
- switchport mode access
-!
-interface GigabitEthernet1/0/10
- switchport access vlan 20
- switchport mode access
-!
-interface GigabitEthernet1/0/11
- switchport access vlan 20
- switchport mode access
-!
-interface GigabitEthernet1/0/12
- switchport access vlan 20
- switchport mode access
-!
-interface GigabitEthernet1/0/13
- switchport access vlan 20
- switchport mode access
-!
-interface GigabitEthernet1/0/14
- switchport access vlan 20
- switchport mode access
-!
-interface GigabitEthernet1/0/15
- switchport access vlan 20
- switchport mode access
-!
-interface GigabitEthernet1/0/16
- switchport access vlan 20
- switchport mode access
-!
-interface GigabitEthernet1/0/17
- switchport access vlan 30
- switchport mode access
-!
-interface GigabitEthernet1/0/18
- switchport access vlan 30
- switchport mode access
-!
-interface GigabitEthernet1/0/19
- switchport access vlan 30
- switchport mode access
-!
-interface GigabitEthernet1/0/20
- switchport access vlan 30
- switchport mode access
-!
-interface GigabitEthernet1/0/21
- switchport access vlan 30
- switchport mode access
-!
-interface GigabitEthernet1/0/22
- switchport access vlan 30
- switchport mode access
-!
-interface GigabitEthernet1/0/23
- switchport mode access
-!
-interface GigabitEthernet1/0/24
- switchport mode access
-!
-interface GigabitEthernet1/0/25
-!
-interface GigabitEthernet1/0/26
-!
-interface GigabitEthernet1/0/27
-!
-interface GigabitEthernet1/0/28
-!
-interface Vlan1
+interface GigabitEthernet0/0
  no ip address
+ duplex auto
+ speed auto
 !
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.0.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.0.20.1 255.255.255.0
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.0.30.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+!
+ip forward-protocol nd
 !
 no ip http server
 no ip http secure-server
@@ -164,15 +98,25 @@ no ip http secure-server
 !
 !
 !
+!
+control-plane
+!
+!
+!
 line con 0
- password hidden
+ password (hidden)
  login
+line aux 0
+line 2
+ no activation-character
+ no exec
+ transport preferred none
+ transport output lat pad telnet rlogin lapb-ta mop udptn v120 ssh
+ stopbits 1
 line vty 0 4
  login
- transport input ssh
-line vty 5 15
- login
- transport input ssh
+ transport input none
 !
+scheduler allocate 20000 1000
 !
 end
