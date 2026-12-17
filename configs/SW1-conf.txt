@@ -1,7 +1,7 @@
-Current configuration : 4655 bytes
+Current configuration : 4750 bytes
 !
-! Last configuration change at 18:50:48 UTC Tue Dec 15 2026
-! NVRAM config last updated at 18:51:54 UTC Tue Dec 15 2026
+! Last configuration change at 15:33:26 UTC Thu Dec 17 2026
+! NVRAM config last updated at 15:34:08 UTC Thu Dec 17 2026
 !
 version 15.2
 no service pad
@@ -14,10 +14,11 @@ hostname SW1
 boot-start-marker
 boot-end-marker
 !
-enable secret (hidden)
+enable secret hidden
 !
 no aaa new-model
 switch 1 provision ws-c2960x-24ps-l
+!
 !
 !
 !
@@ -142,10 +143,13 @@ interface GigabitEthernet1/0/22
 !
 interface GigabitEthernet1/0/23
  switchport trunk allowed vlan 10,20,30
+ switchport trunk native vlan 999
  switchport mode trunk
 !
 interface GigabitEthernet1/0/24
+ switchport access vlan 30
  switchport trunk allowed vlan 10,20,30
+ switchport trunk native vlan 999
  switchport mode trunk
 !
 interface GigabitEthernet1/0/25
@@ -167,7 +171,7 @@ no ip http secure-server
 !
 !
 line con 0
- password (hidden)
+ password hidden
  login
 line vty 0 4
  login
