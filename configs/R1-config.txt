@@ -1,6 +1,4 @@
-Current configuration : 1463 bytes
-!
-! Last configuration change at 17:58:26 UTC Tue Dec 15 2026
+Current configuration : 1401 bytes
 !
 version 15.4
 service timestamps debug datetime msec
@@ -13,7 +11,7 @@ boot-start-marker
 boot-end-marker
 !
 !
-enable secret (hidden)
+enable secret hidden
 !
 no aaa new-model
 !
@@ -45,7 +43,7 @@ multilink bundle-name authenticated
 cts logging verbose
 !
 !
-license udi pid CISCO2911/K9 sn (hidden)
+license udi pid hidden sn hidden
 !
 !
 !
@@ -104,7 +102,7 @@ control-plane
 !
 !
 line con 0
- password (hidden)
+ password hidden
  login
 line aux 0
 line 2
